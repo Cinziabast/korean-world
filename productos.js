@@ -270,6 +270,26 @@ const PRODUCTS = [
     "soft": false
   },
   {
+    "id": "cerveza-tsingtao-botella-640-ml",
+    "name": "Cerveza Tsingtao botella 640 ml",
+    "cat": "Bebidas",
+    "price": 23500,
+    "img": "img/bebidas/cerveza-tsingtao-botella-640-ml.webp",
+    "spice": null,
+    "soft": false,
+    "alcohol": true
+  },
+  {
+    "id": "sake-sho-chiku-bai-180-ml",
+    "name": "Sake Sho Chiku Bai 180 ml",
+    "cat": "Bebidas",
+    "price": 33500,
+    "img": "img/bebidas/sake-sho-chiku-bai-180-ml.webp",
+    "spice": null,
+    "soft": false,
+    "alcohol": true
+  },
+  {
     "id": "chips-de-arroz-con-algas-marinas-algas-marinas-40g",
     "name": "Chips de arroz con algas marinas — Algas marinas 40 g",
     "cat": "Snacks",
