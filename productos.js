@@ -12,7 +12,7 @@ const PRODUCTS = [
     "id": "nongshim-ramen-mariscos-125gr",
     "name": "Nongshim ramen mariscos 125 g",
     "cat": "Ramen",
-    "price": null,
+    "price": 13800,
     "img": "img/ramen/nongshim-ramen-mariscos-125gr.webp",
     "spice": "suave",
     "soft": true
@@ -120,7 +120,7 @@ const PRODUCTS = [
     "id": "noodle-soup-shin-kimchi-120-gr",
     "name": "Noodle Soup Shin Kimchi 120 gr",
     "cat": "Ramen",
-    "price": null,
+    "price": 14500,
     "img": "img/ramen/noodle-soup-shin-kimchi-120-gr.webp",
     "spice": "picante",
     "soft": false
@@ -138,7 +138,7 @@ const PRODUCTS = [
     "id": "bebida-refrescante-durazno-230ml",
     "name": "Bebida Refrescante Durazno 230 ml",
     "cat": "Bebidas",
-    "price": null,
+    "price": 16800,
     "img": "img/bebidas/bebida-refrescante-durazno-230ml.webp",
     "spice": null,
     "soft": false
@@ -147,7 +147,7 @@ const PRODUCTS = [
     "id": "bebida-refrescante-mango-230ml",
     "name": "Bebida Refrescante Mango 230 ml",
     "cat": "Bebidas",
-    "price": null,
+    "price": 16800,
     "img": "img/bebidas/bebida-refrescante-mango-230ml.webp",
     "spice": null,
     "soft": false
@@ -156,7 +156,7 @@ const PRODUCTS = [
     "id": "bebida-refrescante-sandia-230ml",
     "name": "Bebida Refrescante Sandia 230 ml",
     "cat": "Bebidas",
-    "price": null,
+    "price": 16800,
     "img": "img/bebidas/bebida-refrescante-sandia-230ml.webp",
     "spice": null,
     "soft": false
@@ -165,7 +165,7 @@ const PRODUCTS = [
     "id": "bebida-refrescante-uva-verde-230ml",
     "name": "Bebida Refrescante Uva verde 230 ml",
     "cat": "Bebidas",
-    "price": null,
+    "price": 16800,
     "img": "img/bebidas/bebida-refrescante-uva-verde-230ml.webp",
     "spice": null,
     "soft": false
@@ -174,7 +174,7 @@ const PRODUCTS = [
     "id": "milkis-banana-250ml",
     "name": "Milkis Banana 250 ml",
     "cat": "Bebidas",
-    "price": null,
+    "price": 14200,
     "img": "img/bebidas/milkis-banana-250ml.webp",
     "spice": null,
     "soft": false
@@ -183,7 +183,7 @@ const PRODUCTS = [
     "id": "milkis-fresa-250ml",
     "name": "Milkis Fresa 250 ml",
     "cat": "Bebidas",
-    "price": null,
+    "price": 14200,
     "img": "img/bebidas/milkis-fresa-250ml.webp",
     "spice": null,
     "soft": false
@@ -192,7 +192,7 @@ const PRODUCTS = [
     "id": "milkis-melocoton-250ml",
     "name": "Milkis Melocoton 250 ml",
     "cat": "Bebidas",
-    "price": null,
+    "price": 14200,
     "img": "img/bebidas/milkis-melocoton-250ml.webp",
     "spice": null,
     "soft": false
@@ -201,7 +201,7 @@ const PRODUCTS = [
     "id": "milkis-original-250ml",
     "name": "Milkis Original 250 ml",
     "cat": "Bebidas",
-    "price": null,
+    "price": 14200,
     "img": "img/bebidas/milkis-original-250ml.webp",
     "spice": null,
     "soft": false
@@ -210,7 +210,7 @@ const PRODUCTS = [
     "id": "milkis-uva-250ml",
     "name": "Milkis Uva 250 ml",
     "cat": "Bebidas",
-    "price": null,
+    "price": 14200,
     "img": "img/bebidas/milkis-uva-250ml.webp",
     "spice": null,
     "soft": false
@@ -228,7 +228,7 @@ const PRODUCTS = [
     "id": "sakak-sakak-sabor-pina",
     "name": "Sakak Sakak Sabor Piña",
     "cat": "Bebidas",
-    "price": null,
+    "price": 15500,
     "img": "img/bebidas/sakak-sakak-sabor-pina.webp",
     "spice": null,
     "soft": false
@@ -237,7 +237,7 @@ const PRODUCTS = [
     "id": "sakak-sakak-sabor-sandia",
     "name": "Sakak Sakak Sabor Sandia",
     "cat": "Bebidas",
-    "price": null,
+    "price": 15500,
     "img": "img/bebidas/sakak-sakak-sabor-sandia.webp",
     "spice": null,
     "soft": false
@@ -246,7 +246,7 @@ const PRODUCTS = [
     "id": "sakak-sakak-sabor-uva-verde",
     "name": "Sakak Sakak Sabor uva verde",
     "cat": "Bebidas",
-    "price": null,
+    "price": 15500,
     "img": "img/bebidas/sakak-sakak-sabor-uva-verde.webp",
     "spice": null,
     "soft": false
@@ -255,7 +255,7 @@ const PRODUCTS = [
     "id": "te-rojo-coreanchin",
     "name": "Te Rojo Coreanchin",
     "cat": "Bebidas",
-    "price": null,
+    "price": 37000,
     "img": "img/bebidas/te-rojo-coreanchin.webp",
     "spice": null,
     "soft": false
@@ -264,7 +264,7 @@ const PRODUCTS = [
     "id": "te-verde",
     "name": "Te verde",
     "cat": "Bebidas",
-    "price": null,
+    "price": 37000,
     "img": "img/bebidas/te-verde.webp",
     "spice": null,
     "soft": false
@@ -273,7 +273,7 @@ const PRODUCTS = [
     "id": "chips-de-arroz-con-algas-marinas-algas-marinas-40g",
     "name": "Chips de arroz con algas marinas — Algas marinas 40 g",
     "cat": "Snacks",
-    "price": null,
+    "price": 16500,
     "img": "img/snacks/chips-de-arroz-con-algas-marinas-algas-marinas-40g.webp",
     "spice": null,
     "soft": false
@@ -282,7 +282,7 @@ const PRODUCTS = [
     "id": "chips-de-arroz-con-algas-marinas-original-40g",
     "name": "Chips de arroz con algas marinas — Original 40 g",
     "cat": "Snacks",
-    "price": null,
+    "price": 16500,
     "img": "img/snacks/chips-de-arroz-con-algas-marinas-original-40g.webp",
     "spice": null,
     "soft": false
@@ -291,7 +291,7 @@ const PRODUCTS = [
     "id": "chips-de-arroz-con-algas-marinas-potato-40g",
     "name": "Chips de arroz con algas marinas — Potato 40 g",
     "cat": "Snacks",
-    "price": null,
+    "price": 16500,
     "img": "img/snacks/chips-de-arroz-con-algas-marinas-potato-40g.webp",
     "spice": null,
     "soft": false
@@ -300,7 +300,7 @@ const PRODUCTS = [
     "id": "chpis-de-arroz-con-algas-marinas-maiz-dulce-40g",
     "name": "Chips de arroz con algas marinas — maíz dulce 40 g",
     "cat": "Snacks",
-    "price": null,
+    "price": 16500,
     "img": "img/snacks/chpis-de-arroz-con-algas-marinas-maiz-dulce-40g.webp",
     "spice": null,
     "soft": false
@@ -318,7 +318,7 @@ const PRODUCTS = [
     "id": "galleta-cookies-sabor-a-cebolla-x-12-und-240g",
     "name": "Galleta cookies sabor a cebolla x 12 und 240 g",
     "cat": "Snacks",
-    "price": null,
+    "price": 35500,
     "img": "img/snacks/galleta-cookies-sabor-a-cebolla-x-12-und-240g.webp",
     "spice": null,
     "soft": false
@@ -363,7 +363,7 @@ const PRODUCTS = [
     "id": "chewy-candy-masticable-fresa-60g",
     "name": "Chewy Candy Masticable Fresa 60 g",
     "cat": "Dulces",
-    "price": null,
+    "price": 16700,
     "img": "img/dulces/chewy-candy-masticable-fresa-60g.webp",
     "spice": null,
     "soft": false
@@ -372,7 +372,7 @@ const PRODUCTS = [
     "id": "chewy-candy-masticable-mango-60g",
     "name": "Chewy Candy Masticable Mango 60 g",
     "cat": "Dulces",
-    "price": null,
+    "price": 16700,
     "img": "img/dulces/chewy-candy-masticable-mango-60g.webp",
     "spice": null,
     "soft": false
@@ -381,7 +381,7 @@ const PRODUCTS = [
     "id": "galleta-cookies-sabor-a-chocolate-x-12-und-240g",
     "name": "Galleta cookies sabor a chocolate x 12 und 240 g",
     "cat": "Dulces",
-    "price": null,
+    "price": 35500,
     "img": "img/dulces/galleta-cookies-sabor-a-chocolate-x-12-und-240g.webp",
     "spice": null,
     "soft": false
@@ -390,7 +390,7 @@ const PRODUCTS = [
     "id": "galleta-cookies-sabor-a-mani-x-12-und-240g",
     "name": "Galleta cookies sabor a maní x 12 und 240 g",
     "cat": "Dulces",
-    "price": null,
+    "price": 35500,
     "img": "img/dulces/galleta-cookies-sabor-a-mani-x-12-und-240g.webp",
     "spice": null,
     "soft": false
@@ -399,7 +399,7 @@ const PRODUCTS = [
     "id": "mini-boba-jelly-matcha-67g",
     "name": "Mini Boba Jelly Matcha 67 g",
     "cat": "Dulces",
-    "price": null,
+    "price": 24000,
     "img": "img/dulces/mini-boba-jelly-matcha-67g.webp",
     "spice": null,
     "soft": false
@@ -408,7 +408,7 @@ const PRODUCTS = [
     "id": "mini-boba-jelly-multicolor-67g",
     "name": "Mini Boba Jelly Multicolor 67 g",
     "cat": "Dulces",
-    "price": null,
+    "price": 24000,
     "img": "img/dulces/mini-boba-jelly-multicolor-67g.webp",
     "spice": null,
     "soft": false
@@ -417,7 +417,7 @@ const PRODUCTS = [
     "id": "mini-boba-jelly-taro-67g",
     "name": "Mini Boba Jelly Taro 67 g",
     "cat": "Dulces",
-    "price": null,
+    "price": 24000,
     "img": "img/dulces/mini-boba-jelly-taro-67g.webp",
     "spice": null,
     "soft": false
@@ -426,7 +426,7 @@ const PRODUCTS = [
     "id": "pocky-chocolate-40g",
     "name": "Pocky chocolate 40 g",
     "cat": "Dulces",
-    "price": null,
+    "price": 16300,
     "img": "img/dulces/pocky-chocolate-40g.webp",
     "spice": null,
     "soft": false
@@ -435,7 +435,7 @@ const PRODUCTS = [
     "id": "pocky-cookies-cream-40g",
     "name": "Pocky cookies & cream 40 g",
     "cat": "Dulces",
-    "price": null,
+    "price": 16300,
     "img": "img/dulces/pocky-cookies-cream-40g.webp",
     "spice": null,
     "soft": false
@@ -444,7 +444,7 @@ const PRODUCTS = [
     "id": "pocky-fresa-40g",
     "name": "Pocky fresa 40 g",
     "cat": "Dulces",
-    "price": null,
+    "price": 16300,
     "img": "img/dulces/pocky-fresa-40g.webp",
     "spice": null,
     "soft": false
@@ -453,7 +453,7 @@ const PRODUCTS = [
     "id": "pocky-matcha-40g",
     "name": "Pocky Matcha 40 g",
     "cat": "Dulces",
-    "price": null,
+    "price": 16300,
     "img": "img/dulces/pocky-matcha-40g.webp",
     "spice": null,
     "soft": false
@@ -516,7 +516,7 @@ const PRODUCTS = [
     "id": "dumpling-mandu-original-168g",
     "name": "Dumpling Mandu Original 168 g",
     "cat": "Alimentación",
-    "price": null,
+    "price": 32000,
     "img": "img/alimentacion/dumpling-mandu-original-168g.webp",
     "spice": null,
     "soft": false
@@ -525,7 +525,7 @@ const PRODUCTS = [
     "id": "furikake-bonito-mirin-50g",
     "name": "Furikake Bonito Mirin 50 g",
     "cat": "Alimentación",
-    "price": null,
+    "price": 23200,
     "img": "img/alimentacion/furikake-bonito-mirin-50g.webp",
     "spice": null,
     "soft": false
@@ -534,7 +534,7 @@ const PRODUCTS = [
     "id": "furikake-bonito-seco-50g",
     "name": "Furikake Bonito Seco 50 g",
     "cat": "Alimentación",
-    "price": null,
+    "price": 23200,
     "img": "img/alimentacion/furikake-bonito-seco-50g.webp",
     "spice": null,
     "soft": false
@@ -552,7 +552,7 @@ const PRODUCTS = [
     "id": "furikake-noritamago-50g",
     "name": "Furikake Noritamago 50 g",
     "cat": "Alimentación",
-    "price": null,
+    "price": 23200,
     "img": "img/alimentacion/furikake-noritamago-50g.webp",
     "spice": null,
     "soft": false
@@ -570,7 +570,7 @@ const PRODUCTS = [
     "id": "furikake-wasabi-50g",
     "name": "Furikake Wasabi 50 g",
     "cat": "Alimentación",
-    "price": null,
+    "price": 23200,
     "img": "img/alimentacion/furikake-wasabi-50g.webp",
     "spice": null,
     "soft": false
@@ -588,7 +588,7 @@ const PRODUCTS = [
     "id": "papel-de-arroz-340g",
     "name": "Papel de arroz 340 g",
     "cat": "Alimentación",
-    "price": null,
+    "price": 22500,
     "img": "img/alimentacion/papel-de-arroz-340g.webp",
     "spice": null,
     "soft": false
@@ -597,7 +597,7 @@ const PRODUCTS = [
     "id": "pasta-de-pimenton-picante-500g",
     "name": "Pasta de Pimenton Picante 500 g",
     "cat": "Alimentación",
-    "price": null,
+    "price": 20500,
     "img": "img/alimentacion/pasta-de-pimenton-picante-500g.webp",
     "spice": "picante",
     "soft": false
@@ -606,7 +606,7 @@ const PRODUCTS = [
     "id": "pasta-de-soya-500g",
     "name": "Pasta de soya 500 g",
     "cat": "Alimentación",
-    "price": null,
+    "price": 20500,
     "img": "img/alimentacion/pasta-de-soya-500g.webp",
     "spice": null,
     "soft": false
@@ -615,7 +615,7 @@ const PRODUCTS = [
     "id": "salsa-buldak-carbonara-200g",
     "name": "Salsa Buldak Carbonara 200 g",
     "cat": "Alimentación",
-    "price": null,
+    "price": 41200,
     "img": "img/alimentacion/salsa-buldak-carbonara-200g.webp",
     "spice": "picante",
     "soft": false
@@ -633,7 +633,7 @@ const PRODUCTS = [
     "id": "salsa-buldak-x2-picante-200g",
     "name": "Salsa Buldak x2 Picante 200 g",
     "cat": "Alimentación",
-    "price": null,
+    "price": 41200,
     "img": "img/alimentacion/salsa-buldak-x2-picante-200g.webp",
     "spice": "picante",
     "soft": false
@@ -642,7 +642,7 @@ const PRODUCTS = [
     "id": "sliced-kimchi-150g",
     "name": "Sliced Kimchi 150 g",
     "cat": "Alimentación",
-    "price": null,
+    "price": 18500,
     "img": "img/alimentacion/sliced-kimchi-150g.webp",
     "spice": null,
     "soft": false
@@ -660,7 +660,7 @@ const PRODUCTS = [
     "id": "topokki-yopikki-carbonara-120g",
     "name": "Topokki Yopikki Carbonara 120 g",
     "cat": "Alimentación",
-    "price": null,
+    "price": 21500,
     "img": "img/alimentacion/topokki-yopikki-carbonara-120g.webp",
     "spice": null,
     "soft": false
@@ -669,7 +669,7 @@ const PRODUCTS = [
     "id": "topokki-yopikki-cheese-120g",
     "name": "Topokki Yopikki Cheese 120 g",
     "cat": "Alimentación",
-    "price": null,
+    "price": 21500,
     "img": "img/alimentacion/topokki-yopikki-cheese-120g.webp",
     "spice": null,
     "soft": false
@@ -687,7 +687,7 @@ const PRODUCTS = [
     "id": "topokki-yopikki-tomate-120g",
     "name": "Topokki Yopikki Tomate 120 g",
     "cat": "Alimentación",
-    "price": null,
+    "price": 21500,
     "img": "img/alimentacion/topokki-yopikki-tomate-120g.webp",
     "spice": null,
     "soft": false
@@ -759,7 +759,7 @@ const PRODUCTS = [
     "id": "camiseta-ramen-blanca",
     "name": "camiseta Ramen blanca",
     "cat": "Moda y accesorios",
-    "price": null,
+    "price": 50000,
     "img": "img/moda-y-accesorios/camiseta-ramen-blanca.webp",
     "spice": null,
     "soft": false
@@ -768,7 +768,7 @@ const PRODUCTS = [
     "id": "camiseta-ramen-negro",
     "name": "camiseta ramen negro",
     "cat": "Moda y accesorios",
-    "price": null,
+    "price": 50000,
     "img": "img/moda-y-accesorios/camiseta-ramen-negro.webp",
     "spice": null,
     "soft": false
