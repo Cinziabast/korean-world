@@ -121,3 +121,19 @@ body{background:radial-gradient(ellipse at 2% 12%,#f5cce3 0,transparent 32%),rad
 .welcome-all:hover{background:#9f244a}
 @media(max-width:760px){body{background-attachment:scroll}.love-particles i{font-size:18px}.music-button{margin-top:10px}.welcome-visual{height:125px}.welcome-visual img{height:120px}.welcome-content{padding:0 15px 18px}.welcome-options button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.love-particles i{display:none}}
+
+/* V6: correct the mobile headline and fit the welcome dialog on small screens. */
+@media(max-width:760px){
+  .hero h1{overflow-wrap:normal;word-break:normal}
+  .welcome-dialog{width:min(92vw,420px);max-height:85vh;max-height:85dvh;overscroll-behavior:contain}
+  .welcome-visual{height:115px}
+  .welcome-visual img{height:110px}
+  .welcome-content{padding:0 13px 17px}
+  .welcome-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .welcome-options button{min-width:0;padding:10px 4px;overflow-wrap:break-word}
+}
+@media(max-height:480px){
+  .welcome-visual{height:76px}
+  .welcome-visual img{height:72px}
+}
+.welcome-dialog.welcome-fallback[open]{z-index:1000;box-shadow:0 0 0 100vmax #18274680,0 20px 90px #1b2e6259}

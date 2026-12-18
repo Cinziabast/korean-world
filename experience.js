@@ -21,30 +21,61 @@
     stage.classList.toggle('is-eating',n!==0);
   }
   setInterval(()=>{
-    if(!ready || motionPaused || document.hidden || !stage.getClientRects().length || q('welcome-dialog').open || q('cart').open || q('recipe-dialog').open)return;
+    if(!ready || motionPaused || document.hidden || !stage.getClientRects().length || q('welcome-dialog').hasAttribute('open') || q('cart').open || q('recipe-dialog').open)return;
     const bounds=stage.getBoundingClientRect();
     if(bounds.bottom<0 || bounds.top>window.innerHeight)return;
     elapsed+=125;
     if(elapsed>=frames[index][4]){index=(index+1)%frames.length;elapsed=0;showFrame(index)}
   },125);
 
+  // Try unmuted autoplay. If the browser blocks it, retry on the first
+  // permitted gesture. A deliberate pause always overrides automatic playback.
   const music=q('kw-music'), toggle=q('music-toggle');
   music.volume=.28;
+  let userPaused=false, starting=false;
+  try{userPaused=sessionStorage.getItem('kw-music-paused')==='1'}catch{}
+  const setPausedPreference=value=>{
+    userPaused=value;
+    try{sessionStorage.setItem('kw-music-paused',value?'1':'0')}catch{}
+  };
   const updateMusic=()=>{
     const playing=!music.paused;
     toggle.setAttribute('aria-pressed',String(playing));
-    toggle.textContent=playing?'❚❚ Pausar música':'▶ Música ambiente';
+    toggle.textContent=playing?'❚❚ Pausar música':'▶ Activar música';
   };
-  toggle.addEventListener('click',async()=>{
-    if(!music.paused){music.pause();return}
-    try{await music.play()}catch{toggle.textContent='No se pudo reproducir · Reintentar'}
+  async function tryMusic(){
+    if(userPaused || starting || !music.paused || document.hidden)return;
+    starting=true;
+    try{await music.play()}catch{ /* autoplay policy: next interaction retries */ }
+    finally{starting=false;updateMusic()}
+  }
+  toggle.addEventListener('click',()=>{
+    if(!music.paused || starting){
+      setPausedPreference(true);music.pause();updateMusic();
+    }else{
+      setPausedPreference(false);tryMusic();
+    }
   });
-  music.addEventListener('play',updateMusic);music.addEventListener('pause',updateMusic);
+  function firstInteraction(event){
+    // The music control handles its own click; don't start and pause together.
+    if(event.target && event.target.closest && event.target.closest('#music-toggle'))return;
+    if(!userPaused && music.paused)tryMusic();
+  }
+  ['pointerup','touchend','click','keydown'].forEach(type=>
+    document.addEventListener(type,firstInteraction,{passive:true}));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tryMusic()});
+  music.addEventListener('play',()=>{if(userPaused)music.pause();updateMusic()});
+  music.addEventListener('pause',updateMusic);
+  if(userPaused){music.autoplay=false;music.pause()}else tryMusic();
+  updateMusic();
 
   const dialog=q('welcome-dialog');
   let seen=false;
-  try{seen=sessionStorage.getItem('kw-welcome-v5')==='1'}catch{}
-  function dismiss(){if(dialog.open)dialog.close()}
+  try{seen=sessionStorage.getItem('kw-welcome-v7')==='1'}catch{}
+  function dismiss(){
+    if(typeof dialog.close==='function' && dialog.open)dialog.close();
+    else {dialog.removeAttribute('open');dialog.classList.remove('welcome-fallback')}
+  }
   q('welcome-close').addEventListener('click',dismiss);
   q('welcome-all').addEventListener('click',()=>{dismiss();choose('Todos')});
   dialog.querySelectorAll('[data-welcome]').forEach(button=>button.addEventListener('click',()=>{
@@ -54,11 +85,24 @@
     const r=dialog.getBoundingClientRect();
     if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dismiss();
   }});
-  let interacted=false;
-  ['pointerdown','keydown'].forEach(event=>document.addEventListener(event,()=>{interacted=true},{once:true,passive:true}));
-  if(!seen)setTimeout(()=>{
-    if(document.hidden || interacted || window.scrollY>180 || q('cart').open || q('recipe-dialog').open)return;
-    dialog.showModal();
-    try{sessionStorage.setItem('kw-welcome-v5','1')}catch{}
-  },4600);
+  // Show once per visit even if the visitor taps or scrolls on mobile.
+  // Defer only when another dialog is active, the tab is hidden, or a field is being edited.
+  let shown=seen;
+  function maybeWelcome(){
+    if(shown)return;
+    const active=document.activeElement;
+    const editing=active && (active.matches('input,textarea,select,[contenteditable="true"]'));
+    if(document.hidden || editing || q('cart').open || q('recipe-dialog').open){
+      setTimeout(maybeWelcome,1000);return;
+    }
+    try{
+      if(typeof dialog.showModal==='function')dialog.showModal();
+      else {dialog.setAttribute('open','');dialog.classList.add('welcome-fallback')}
+    }catch{
+      if(!dialog.hasAttribute('open')){dialog.setAttribute('open','');dialog.classList.add('welcome-fallback')}
+    }
+    shown=true;
+    try{sessionStorage.setItem('kw-welcome-v7','1')}catch{}
+  }
+  if(!shown)setTimeout(maybeWelcome,3500);
 })();
