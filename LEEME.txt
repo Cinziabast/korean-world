@@ -1,0 +1,11 @@
+KOREAN WORLD — Página web estática
+================================
+1. Extrae todo el ZIP en una carpeta. Abre index.html en tu navegador.
+2. Sube el contenido completo a tu repositorio GitHub: index.html, style.css, script.js, productos.js, riman.js y la carpeta img. No subas solamente el ZIP.
+3. Para publicar comercialmente usa un alojamiento que permita comercio, conectado al repositorio si es posible. GitHub Pages limita el uso para sitios comerciales.
+4. Para actualizar un precio edita el campo price del producto en productos.js (número entero en COP, o null para consultar). Los 39 precios existentes son referencias del catálogo anterior; revisa todos antes del lanzamiento. 48 referencias están pendientes de precio. Para añadir nuevas imágenes, usa rutas relativas dentro de img.
+5. RIMAN: riman.js contiene las 17 fichas, precios de las capturas proporcionadas y enlaces a las categorías de la tienda personal. No pasan al carrito de Korean World. Las capturas son provisionales: sustituye las fotos por imágenes originales autorizadas cuando las tengas y confirma precios y promociones.
+6. Cerveza y sake no se publican en esta versión debido a la necesidad de gestionar la venta de alcohol aparte; consulta las condiciones pertinentes antes de incorporarlas.
+7. No se cobran pagos mediante esta página. Los pedidos de Korean World se confirman por WhatsApp.
+
+Contenido: 87 referencias de Korean World y 17 RIMAN. Sin duplicar productos suaves.
