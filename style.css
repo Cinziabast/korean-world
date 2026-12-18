@@ -137,3 +137,15 @@ body{background:radial-gradient(ellipse at 2% 12%,#f5cce3 0,transparent 32%),rad
   .welcome-visual img{height:72px}
 }
 .welcome-dialog.welcome-fallback[open]{z-index:1000;box-shadow:0 0 0 100vmax #18274680,0 20px 90px #1b2e6259}
+
+/* Official K-drama soundtrack player. Native controls remain visible. */
+.kw-song{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,420px);align-items:center;gap:24px;padding:20px 25px;margin:20px 0 8px;background:linear-gradient(120deg,#ffe0ec,#eee3ff 60%,#dceafb);border:2px solid #fff;border-radius:24px;box-shadow:0 7px 0 #d4c4e32c;scroll-margin-top:112px}
+.kw-song-genre{font-weight:900;font-size:12px;letter-spacing:.09em;color:#a52c59;margin:0 0 8px}
+.kw-song h2{font-size:clamp(26px,3vw,38px);line-height:1.1;font-weight:900;color:#19335c;margin:0}
+.kw-song h2 span{display:block;font-size:.54em;font-weight:800;color:#a52c59;margin-top:7px}
+.kw-song-info>p:not(.kw-song-genre){margin:10px 0;color:#475577;font-size:14px}
+.kw-song-link{font-size:13px;font-weight:900;text-decoration:underline;color:#24417c}
+.kw-song-video{min-width:0}
+.kw-song-video iframe{display:block;border:0;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;background:#19335c}
+@media(max-width:760px){.kw-song{grid-template-columns:minmax(0,1fr);gap:13px;padding:17px;margin:15px 0 8px;scroll-margin-top:112px}.kw-song-video iframe{min-height:200px}}
+@media(max-width:310px){.kw-song{padding:7px}}
