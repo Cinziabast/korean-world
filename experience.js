@@ -28,44 +28,46 @@
     if(elapsed>=frames[index][4]){index=(index+1)%frames.length;elapsed=0;showFrame(index)}
   },125);
 
-  // Official YouTube player, visible with its own native controls.
-  // Automatic play only when the player is visible and no modal covers it.
-  const songFrame=q('kw-youtube');
-  let songPlayer=null, readySong=false, autoAttempted=false, songVisible=false;
-  function modalOpen(){
-    return ['welcome-dialog','cart','recipe-dialog'].some(id=>q(id)?.hasAttribute('open'));
+  // Try unmuted autoplay. If the browser blocks it, retry on the first
+  // permitted gesture. A deliberate pause always overrides automatic playback.
+  const music=q('kw-music'), toggle=q('music-toggle');
+  music.volume=.22;
+  let userPaused=false, starting=false;
+  try{userPaused=sessionStorage.getItem('kw-music-paused-v10')==='1'}catch{}
+  const setPausedPreference=value=>{
+    userPaused=value;
+    try{sessionStorage.setItem('kw-music-paused-v10',value?'1':'0')}catch{}
+  };
+  const updateMusic=()=>{
+    const playing=!music.paused;
+    toggle.setAttribute('aria-pressed',String(playing));
+    toggle.textContent=playing?'❚❚ Pausar música':'♫ Activar música';
+  };
+  async function tryMusic(){
+    if(userPaused || starting || !music.paused || document.hidden)return;
+    starting=true;
+    try{await music.play()}catch{ /* autoplay policy: next interaction retries */ }
+    finally{starting=false;updateMusic()}
   }
-  function reconcileSong(){
-    if(!readySong || !songPlayer)return;
-    const allowed=songVisible&&!document.hidden&&!modalOpen();
-    if(!allowed){
-      if(songPlayer.getPlayerState()===1)songPlayer.pauseVideo();
-      return;
+  toggle.addEventListener('click',()=>{
+    if(!music.paused || starting){
+      setPausedPreference(true);music.pause();updateMusic();
+    }else{
+      setPausedPreference(false);tryMusic();
     }
-    if(!autoAttempted){
-      autoAttempted=true;
-      songPlayer.setVolume(28);
-      songPlayer.playVideo();
-    }
+  });
+  function firstInteraction(event){
+    // The music control handles its own click; don't start and pause together.
+    if(event.target && event.target.closest && event.target.closest('#music-toggle'))return;
+    if(!userPaused && music.paused)tryMusic();
   }
-  if(songFrame && 'IntersectionObserver' in window){
-    new IntersectionObserver(entries=>{
-      songVisible=entries[0].isIntersecting&&entries[0].intersectionRatio>.5;
-      reconcileSong();
-    },{threshold:[0,.51]}).observe(songFrame);
-    window.onYouTubeIframeAPIReady=()=>{
-      songPlayer=new YT.Player('kw-youtube',{events:{onReady:()=>{readySong=true;reconcileSong()},onStateChange:()=>{reconcileSong()}}});
-    };
-    if(window.YT&&typeof window.YT.Player==='function')window.onYouTubeIframeAPIReady();
-    else{
-      const api=document.createElement('script');
-      api.src='https://www.youtube.com/iframe_api';
-      api.async=true;document.head.appendChild(api);
-    }
-    document.addEventListener('visibilitychange',reconcileSong);
-    const modalObserver=new MutationObserver(reconcileSong);
-    ['welcome-dialog','cart','recipe-dialog'].forEach(id=>{const el=q(id);if(el)modalObserver.observe(el,{attributes:true,attributeFilter:['open']})});
-  }
+  ['pointerup','touchend','click','keydown'].forEach(type=>
+    document.addEventListener(type,firstInteraction,{passive:true}));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tryMusic()});
+  music.addEventListener('play',()=>{if(userPaused)music.pause();updateMusic()});
+  music.addEventListener('pause',updateMusic);
+  if(userPaused){music.autoplay=false;music.pause()}else tryMusic();
+  updateMusic();
 
   const dialog=q('welcome-dialog');
   let seen=false;
