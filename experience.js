@@ -21,7 +21,7 @@
     stage.classList.toggle('is-eating',n!==0);
   }
   setInterval(()=>{
-    if(!ready || motionPaused || document.hidden || !stage.getClientRects().length || q('welcome-dialog').hasAttribute('open') || q('cart').open || q('recipe-dialog').open)return;
+    if(!ready || motionPaused || document.hidden || !stage.getClientRects().length || q('welcome-dialog').hasAttribute('open') || q('cart').open || q('recipe-dialog').open || q('product-detail').open)return;
     const bounds=stage.getBoundingClientRect();
     if(bounds.bottom<0 || bounds.top>window.innerHeight)return;
     elapsed+=125;
@@ -92,7 +92,7 @@
     if(shown)return;
     const active=document.activeElement;
     const editing=active && (active.matches('input,textarea,select,[contenteditable="true"]'));
-    if(document.hidden || editing || q('cart').open || q('recipe-dialog').open){
+    if(document.hidden || editing || q('cart').open || q('recipe-dialog').open || q('product-detail').open){
       setTimeout(maybeWelcome,1000);return;
     }
     try{

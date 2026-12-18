@@ -18,17 +18,17 @@ document.querySelectorAll('[data-choose]').forEach(b=>b.addEventListener('click'
 $('search').addEventListener('input',()=>{limit=16;render()});$('sort').addEventListener('change',()=>{limit=16;render()});$('more').addEventListener('click',()=>{limit+=16;render()});
 function render(){document.querySelectorAll('#filters button').forEach(b=>{b.classList.toggle('active',b.dataset.choose===cat);b.setAttribute('aria-pressed',String(b.dataset.choose===cat))});$('spice-note').hidden=cat!=='No picante';
 const query=norm($('search').value.trim());let list=PRODUCTS.filter(p=>match(p,cat)&&norm(p.name+' '+categoryOf(p)+' '+p.cat+(p.alcohol?' bebidas alcohólicas alcohol':'') ).includes(query));const sort=$('sort').value;if(sort==='asc')list.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));if(sort==='desc')list.sort((a,b)=>(b.price??-Infinity)-(a.price??-Infinity));if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));$('result-count').textContent=list.length+' productos';$('empty').hidden=!!list.length;$('more').hidden=list.length<=limit;
-$('products').innerHTML=list.slice(0,limit).map(p=>`<article class="product"><div class="product-image"><img loading="lazy" src="${p.img}" alt="${p.name}">${p.spice?`<span class="tag">${p.spice==='picante'?'🌶 Picante':p.spice==='suave'?'Suave · verificar picante':'Consultar picante'}</span>`:''}</div><div class="product-info"><small>${categoryOf(p)}${p.alcohol?' · +18':''}</small><h3>${p.name}</h3>${p.alcohol?'<small>Prohibida la venta a menores de edad. El exceso de alcohol es perjudicial para la salud.</small>':''}<div class="price">${priceLabel(p)}</div><button class="add" data-add="${p.id}" aria-label="Añadir ${p.name} al carrito">Añadir al carrito +</button></div></article>`).join('');
+$('products').innerHTML=list.slice(0,limit).map(p=>`<article class="product" data-detail="${p.id}"><button type="button" class="product-image product-open" data-product-open aria-label="Ver ${p.name} en grande"><img loading="lazy" src="${p.img}" alt="">${p.spice?`<span class="tag">${p.spice==='picante'?'🌶 Picante':p.spice==='suave'?'Suave · verificar picante':'Consultar picante'}</span>`:''}</button><div class="product-info"><small>${categoryOf(p)}${p.alcohol?' · +18':''}</small><h3>${p.name}</h3>${p.alcohol?'<small>Prohibida la venta a menores de edad. El exceso de alcohol es perjudicial para la salud.</small>':''}<div class="price">${priceLabel(p)}</div><button class="add" data-add="${p.id}" aria-label="Añadir ${p.name} al carrito">Añadir al carrito +</button></div></article>`).join('');
 document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{change(b.dataset.add,1);toast('Añadido al carrito ♡')}));
 }
 const heroIds=['buldak-carbonara-picante-cup','jin-mild-noodle-soup-110-g','milkis-fresa-250ml','pocky-fresa-40g','kit-skincare-glow','mochila-kpop-totto'].map(id=>PRODUCTS.findIndex(p=>p.id===id)).filter(i=>i>=0);let heroIndex=0;
-function heroRender(){const p=PRODUCTS[heroIds[heroIndex]];$('hero-slide').innerHTML=`<img src="${p.img}" alt="${p.name}"><h3>${p.name}</h3><strong>${priceLabel(p)}</strong><button id="hero-add">Añadir al carrito +</button>`;$('hero-add').addEventListener('click',()=>{change(p.id,1);toast('Añadido al carrito ♡')});
+function heroRender(){const p=PRODUCTS[heroIds[heroIndex]];$('hero-slide').dataset.detail=p.id;$('hero-slide').innerHTML=`<button type="button" class="hero-product-open" data-product-open aria-label="Ver ${p.name} en grande"><img src="${p.img}" alt=""></button><h3>${p.name}</h3><strong>${priceLabel(p)}</strong><button id="hero-add">Añadir al carrito +</button>`;$('hero-add').addEventListener('click',()=>{change(p.id,1);toast('Añadido al carrito ♡')});
 $('hero-dots').innerHTML=heroIds.map((_,i)=>`<button aria-label="Ver producto ${i+1}" class="${i===heroIndex?'active':''}" data-hero="${i}"></button>`).join('');
 $('hero-dots').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{heroIndex=Number(b.dataset.hero);heroRender()}))}
 function heroMove(d){heroIndex=(heroIndex+d+heroIds.length)%heroIds.length;heroRender()}
 $('hero-prev').addEventListener('click',()=>heroMove(-1));$('hero-next').addEventListener('click',()=>heroMove(1));heroRender();
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let motionPaused=reduce;const motionToggle=$('motion-toggle');if(motionToggle){motionToggle.textContent=motionPaused?'Activar movimiento':'Pausar movimiento';motionToggle.setAttribute('aria-pressed',String(motionPaused));motionToggle.addEventListener('click',()=>{motionPaused=!motionPaused;document.body.classList.toggle('motion-paused',motionPaused);motionToggle.textContent=motionPaused?'Activar movimiento':'Pausar movimiento';motionToggle.setAttribute('aria-pressed',String(motionPaused))})}
-setInterval(()=>{if(!motionPaused&&!document.hidden&&!document.querySelector('.hero-feature').matches(':hover,:focus-within')&&!$('cart').open)heroMove(1)},4500);
+setInterval(()=>{if(!motionPaused&&!document.hidden&&!document.querySelector('.hero-feature').matches(':hover,:focus-within')&&!$('cart').open&&!$('product-detail').open)heroMove(1)},4500);
 function moveRail(id,dir,wrap=false){const el=$(id),max=el.scrollWidth-el.clientWidth;if(max<=3)return;const card=el.firstElementChild;const amount=card?card.getBoundingClientRect().width+15:el.clientWidth*.8;if(wrap&&el.scrollLeft>=max-4){el.scrollTo({left:0,behavior:'smooth'});return}el.scrollBy({left:dir*amount,behavior:reduce?'auto':'smooth'})}
 document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',()=>moveRail(b.dataset.scroll,Number(b.dataset.dir))));
 ['collections','recipe-rail','film-rail'].forEach((id,i)=>setInterval(()=>{const e=$(id);if(!motionPaused&&!document.hidden&&!e.matches(':hover,:focus-within')&&!$('cart').open&&!$('recipe-dialog').open){const r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)moveRail(id,1,true)}},5500+i*1600));
@@ -62,7 +62,65 @@ render();renderCart();
 const rimanFilters=['Todos','Sets y rituales','Cuidado facial','Cuidado capilar y corporal'];
 function renderRiman(category='Todos'){
  $('riman-filters').innerHTML=rimanFilters.map(c=>`<button type="button" class="${c===category?'active':''}" aria-pressed="${c===category}" data-riman="${c}">${c}</button>`).join('');
- $('riman-products').innerHTML=RIMAN_PRODUCTS.filter(p=>category==='Todos'||p.category===category).map(p=>`<article class="product riman-card"><div class="product-image"><img loading="lazy" src="${p.img}" alt="${p.name}"></div><div class="product-info"><small>${p.category}</small><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${money(p.price)}</div><a class="btn secondary" href="${p.url}" target="_blank" rel="noopener noreferrer sponsored">Ver en mi tienda RIMAN ↗</a></div></article>`).join('');
+ $('riman-products').innerHTML=RIMAN_PRODUCTS.filter(p=>category==='Todos'||p.category===category).map(p=>`<article class="product riman-card" data-riman-detail="${RIMAN_PRODUCTS.indexOf(p)}"><button type="button" class="product-image product-open" data-product-open aria-label="Ver ${p.name} en grande"><img loading="lazy" src="${p.img}" alt=""></button><div class="product-info"><small>${p.category}</small><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${money(p.price)}</div><a class="btn secondary" href="${p.url}" target="_blank" rel="noopener noreferrer sponsored">Ver en mi tienda RIMAN ↗</a></div></article>`).join('');
  $('riman-filters').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>renderRiman(b.dataset.riman)));
 }
 renderRiman();
+
+// Vista ampliada de productos. Las acciones del carrito y RIMAN conservan sus funciones.
+const productDetail=$('product-detail');
+let activeProduct=null, activeRiman=false, detailTrigger=null;
+function detailQuantity(){
+  const field=$('detail-qty');
+  const n=Math.max(1,Math.min(99,Math.floor(Number(field.value)||1)));
+  field.value=String(n);$('detail-minus').disabled=n<=1;$('detail-plus').disabled=n>=99;
+  return n;
+}
+function openProductDetail(product,riman,trigger){
+  if(!product || productDetail.open)return;
+  activeProduct=product;activeRiman=riman;detailTrigger=trigger;
+  const image=$('detail-image');image.src=product.img;image.alt=product.name;
+  $('detail-title').textContent=product.name;
+  $('detail-category').textContent=(riman?'RIMAN · '+product.category:product.cat)+(product.alcohol?' · +18':'');
+  $('detail-description').textContent=product.desc||'';
+  $('detail-description').hidden=!product.desc;
+  $('detail-price').textContent=priceLabel(product);
+  const warnings=[];
+  if(product.alcohol)warnings.push('Prohibida la venta a menores de edad. El exceso de alcohol es perjudicial para la salud.');
+  if(product.spice)warnings.push(product.spice==='picante'?'🌶 Picante':product.spice==='suave'?'Suave · verificar picante':'Consultar nivel de picante');
+  $('detail-warning').textContent=warnings.join(' · ');$('detail-warning').hidden=!warnings.length;
+  $('detail-quantity').hidden=riman;$('detail-add').hidden=riman;
+  $('detail-riman-link').hidden=!riman;
+  if(riman)$('detail-riman-link').href=product.url;else $('detail-riman-link').removeAttribute('href');
+  $('detail-note').textContent=riman?'Compra directa en mi tienda RIMAN. Precio y disponibilidad sujetos a confirmación.':'Producto bajo pedido. Confirma disponibilidad y envío por WhatsApp.';
+  $('detail-qty').value='1';detailQuantity();
+  productDetail.showModal();$('detail-close').focus();
+}
+document.addEventListener('click',event=>{
+  const target=event.target;
+  if(!target.closest)return;
+  const card=target.closest('[data-detail],[data-riman-detail]');
+  if(!card)return;
+  // Ignore the existing add-to-cart and RIMAN store actions.
+  if(target.closest('a,button,input,select,textarea')&&!target.closest('[data-product-open]'))return;
+  const riman=card.hasAttribute('data-riman-detail');
+  const product=riman?RIMAN_PRODUCTS[Number(card.dataset.rimanDetail)]:PRODUCTS.find(p=>p.id===card.dataset.detail);
+  openProductDetail(product,riman,card.querySelector('[data-product-open]'));
+});
+$('detail-close').addEventListener('click',()=>productDetail.close());
+productDetail.addEventListener('click',event=>{
+  if(event.target!==productDetail)return;
+  const r=productDetail.getBoundingClientRect();
+  if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)productDetail.close();
+});
+productDetail.addEventListener('close',()=>{
+  if(detailTrigger?.isConnected)detailTrigger.focus();
+  activeProduct=null;detailTrigger=null;
+});
+$('detail-qty').addEventListener('change',detailQuantity);
+$('detail-minus').addEventListener('click',()=>{$('detail-qty').value=String(detailQuantity()-1);detailQuantity()});
+$('detail-plus').addEventListener('click',()=>{$('detail-qty').value=String(detailQuantity()+1);detailQuantity()});
+$('detail-add').addEventListener('click',()=>{
+  if(!activeProduct||activeRiman||!productDetail.open)return;
+  change(activeProduct.id,detailQuantity());productDetail.close();toast('Añadido al carrito ♡');
+});
